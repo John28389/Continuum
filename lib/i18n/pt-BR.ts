@@ -831,6 +831,55 @@ export const ptBR = {
     emailInvalid: "E-mail inválido.",
     passwordRequired: "Informe sua senha.",
     signedInAs: "Conectado como",
+
+    // Sign-up.
+    signUpTitle: "Criar conta",
+    signUpSubtitle: "Seu próprio sistema de execução, com seus dados só seus.",
+    createAccount: "Criar conta",
+    creatingAccount: "Criando conta…",
+    noAccount: "Ainda não tem conta?",
+    haveAccount: "Já tem conta?",
+    confirmPassword: "Confirmar senha",
+    passwordHint: "Pelo menos 8 caracteres.",
+    passwordTooShort: "A senha precisa ter pelo menos 8 caracteres.",
+    passwordMismatch: "As duas senhas não são iguais.",
+    checkEmailTitle: "Confira seu e-mail",
+    checkEmailSignUp:
+      "Enviamos um link de confirmação. Abra-o neste mesmo aparelho e navegador para entrar. Se não aparecer em alguns minutos, olhe a caixa de spam.",
+
+    // Password recovery and change.
+    forgotPassword: "Esqueci a senha",
+    resetTitle: "Recuperar senha",
+    resetSubtitle: "Enviaremos um link para você definir uma nova senha.",
+    sendResetLink: "Enviar link",
+    sendingResetLink: "Enviando…",
+    // Same wording whether or not the account exists, for the same reason as
+    // invalidCredentials.
+    resetSent:
+      "Se existir uma conta com este e-mail, o link chega em alguns minutos. Abra-o neste mesmo aparelho e navegador.",
+    newPasswordTitle: "Nova senha",
+    newPasswordSubtitle: "Escolha a senha que vai usar daqui em diante.",
+    newPassword: "Nova senha",
+    savePassword: "Salvar senha",
+    savingPassword: "Salvando…",
+    changePassword: "Trocar senha",
+    samePassword: "A nova senha precisa ser diferente da atual.",
+    backToSignIn: "Voltar para o login",
+
+    // Refusals from the auth service.
+    signUpClosed: "O cadastro de novas contas está fechado no momento.",
+    accountExists: "Já existe uma conta com este e-mail. Entre ou recupere a senha.",
+    weakPassword: "Essa senha é fraca demais. Use uma mais longa ou mais variada.",
+    rateLimited: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.",
+    emailUndeliverable:
+      "Não foi possível enviar e-mail para este endereço agora. Tente de novo mais tarde.",
+    emailNotConfirmed: "Confirme seu e-mail pelo link que enviamos antes de entrar.",
+
+    /** Shown on the login page, chosen by a fixed key in the URL. */
+    notices: {
+      "link-invalid":
+        "Este link expirou ou já foi usado. Se você já confirmou o e-mail, entre com sua senha; se queria trocar a senha, peça um novo link.",
+    },
   },
 
   errors: {

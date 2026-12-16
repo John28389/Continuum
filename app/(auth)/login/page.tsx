@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 
+import Link from "next/link";
+
 import { LoginForm } from "./login-form";
+import { AuthNotice } from "@/components/auth/auth-field";
+import { AuthPage } from "@/components/auth/auth-page";
+import { noticeFor } from "@/lib/auth/messages";
 import { ptBR } from "@/lib/i18n/pt-BR";
 
 export const metadata: Metadata = { title: ptBR.auth.signIn };
@@ -9,20 +14,31 @@ export default async function LoginPage({
   searchParams,
 }: {
   // Search params are async in this version of Next.
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; notice?: string }>;
 }) {
-  const { next } = await searchParams;
+  const { next, notice } = await searchParams;
+  const noticeText = noticeFor(notice);
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-8 px-6 py-16">
-      <header className="flex flex-col gap-1">
-        <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-          {ptBR.auth.title}
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight">{ptBR.auth.subtitle}</h1>
-      </header>
+    <AuthPage heading={ptBR.auth.subtitle}>
+      {noticeText ? <AuthNotice>{noticeText}</AuthNotice> : null}
 
       <LoginForm next={next} />
-    </main>
+
+      <nav className="flex flex-wrap justify-between gap-2 text-sm text-muted-foreground">
+        <span>
+          {ptBR.auth.noAccount}{" "}
+          <Link
+            href="/signup"
+            className="font-medium text-foreground underline-offset-4 hover:underline"
+          >
+            {ptBR.auth.createAccount}
+          </Link>
+        </span>
+        <Link href="/forgot-password" className="underline-offset-4 hover:underline">
+          {ptBR.auth.forgotPassword}
+        </Link>
+      </nav>
+    </AuthPage>
   );
 }

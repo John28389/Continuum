@@ -1658,3 +1658,44 @@ must fail, and with a pasted address carrying the markers.
 With the Git integration connected, every push to `main` deploys to
 production. Pushes stay the owner's decision.
 `verify` is the gate before each one.
+
+## 2026-12-10 — Registration opened to new users
+
+**Invariants touched:** none. Every table was already scoped to `auth.uid()` by
+row level security, the shared `rules` catalogue is read-only, and the profile
+row is created by the user on first sign-in. Nothing in the schema assumed one
+account, so opening registration needed no migration.
+
+### What changed
+
+- **`/signup`:** e-mail, password and confirmation. One action covers every
+  project setting: registration closed (the form says so), confirmation off
+  (straight to the dashboard), confirmation on (a "check your e-mail" notice).
+- **`/forgot-password` and `/reset-password`:** a single-user deployment could
+  reset its password from the dashboard; a public one cannot. The request
+  answers the same whether or not the address has an account. Settings links
+  to `/reset-password` to change a password while signed in.
+- **`/auth/confirm`:** where e-mailed links land. Accepts both the default
+  templates' `code` and a `token_hash` from custom templates, honours `next`
+  only as a same-origin path, and sends a failed link to the login page with a
+  fixed-key notice.
+- **Login:** links to both, keeps the typed address after a refusal, and says
+  "confirm your e-mail" when the service reports it. That message only follows
+  a correct password, so it does not open the enumeration the single
+  "incorrect" message prevents.
+- **`safeRedirectPath`** also refuses backslashes, which browsers read as
+  slashes (`/\evil.example`).
+- **Passwords** need 8 characters here and in the local stack's config.
+
+### Left to the owner
+
+Registration is opened in the dashboard, not by this code: "Allow new users to
+sign up", a mail provider or "Confirm email" off, and `/auth/confirm` in the
+redirect URLs. The steps are in `docs/supabase.md`, step 4.
+
+### Verified
+
+Unit tests for the schemas, error mapping, notices and link targets; lint,
+typecheck and build. The pages were checked in a browser against the built app
+without a database. `tests/e2e/signup.spec.ts` was written but not yet run: it
+needs the local stack, which needs Docker.

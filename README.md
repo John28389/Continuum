@@ -72,8 +72,10 @@ migrations, and is safe to repeat.
 npm run db:reset
 ```
 
-**5. Create your user.** Public sign-up is disabled by design, so the single
-account is created by hand. Open Supabase Studio at
+**5. Create your user.** Either register at
+[http://localhost:3000/signup](http://localhost:3000/signup) once the app is
+running (the local stack has sign-up open and e-mail confirmation off), or
+create the account by hand. Open Supabase Studio at
 [http://127.0.0.1:54323](http://127.0.0.1:54323), go to **Authentication →
 Users → Add user → Create new user**, enter an e-mail and a password, and tick
 **Auto Confirm User**.

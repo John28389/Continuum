@@ -77,21 +77,39 @@ git-ignored and must stay local.
 cp .env.example .env.local
 ```
 
-### 4. Disable public sign-up
+### 4. Decide who can register
 
-Authentication, then Providers, then Email. Turn off open sign-up, then create
-your single user manually under Authentication, then Users.
+Anyone can create an account at `/signup` while registration is open. Row
+level security keeps each account's data to itself, so other people's accounts
+never see yours, but an open URL does mean strangers can register.
 
-This matters more than it might appear: a deployed URL is publicly reachable, and
-this application holds personal behavioural data. Row level security scopes data
-per user, but without this step anyone could register an account on your
-deployment.
+- **Open registration:** Authentication, then Providers, then Email (or the
+  Sign In / Providers page in newer dashboards): turn on "Allow new users to
+  sign up".
+- **Closed registration:** turn it off and create accounts by hand under
+  Authentication, then Users. The sign-up form then says registration is
+  closed.
+
+**E-mail.** The project's built-in mail sender only delivers to members of the
+Supabase team, a few messages an hour. For people outside the team, either:
+
+- set up a mail provider under Authentication, then SMTP Settings (Resend,
+  Brevo and others have free tiers), which is also what makes "Esqueci a senha"
+  work for them; or
+- turn off "Confirm email", so new accounts are signed in at once. Recovery
+  e-mails still need a mail provider.
+
+**Bots.** With registration open, consider Authentication, then Attack
+Protection: a CAPTCHA, and leaked-password protection where the plan allows.
 
 ### 5. Configure the URLs
 
 Authentication, then URL Configuration. Set the Site URL and add redirect URLs
 for `http://localhost:3000` during development and for the production domain once
-it exists. A mismatch here shows up as a login that loops back to the sign-in
+it exists. The links in sign-up and recovery e-mails land on `/auth/confirm`, so
+the list must include `https://<your-domain>/auth/confirm` (or
+`https://<your-domain>/**`); otherwise the auth service sends people to the Site
+URL and the link does nothing. A mismatch here shows up as a login that loops back to the sign-in
 page.
 
 ### 6. Apply the schema

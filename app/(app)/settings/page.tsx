@@ -50,14 +50,23 @@ export default async function SettingsPage() {
           </span>
         </p>
 
-        <form action="/auth/signout" method="post">
-          <button
-            type="submit"
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/reset-password"
             className="rounded-[--radius-base] border border-border-strong px-4 py-2 text-sm transition-colors hover:bg-muted"
           >
-            {ptBR.auth.signOut}
-          </button>
-        </form>
+            {ptBR.auth.changePassword}
+          </Link>
+
+          <form action="/auth/signout" method="post">
+            <button
+              type="submit"
+              className="rounded-[--radius-base] border border-border-strong px-4 py-2 text-sm transition-colors hover:bg-muted"
+            >
+              {ptBR.auth.signOut}
+            </button>
+          </form>
+        </div>
       </div>
     </>
   );

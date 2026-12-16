@@ -19,7 +19,14 @@ import { createServerClient } from "@supabase/ssr";
 import { publicEnv } from "@/lib/env";
 
 /** Paths reachable without a session. Everything else requires one. */
-const PUBLIC_PREFIXES = ["/login", "/auth"];
+const PUBLIC_PREFIXES = ["/login", "/signup", "/forgot-password", "/auth"];
+
+/**
+ * Pages that only make sense signed out. A signed-in visitor is sent to the
+ * dashboard instead. `/auth` is not among them: an e-mailed link must still
+ * work when the browser already holds a session.
+ */
+const SIGNED_OUT_ONLY = ["/login", "/signup", "/forgot-password"];
 
 function isPublic(pathname: string): boolean {
   return PUBLIC_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
@@ -63,7 +70,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     return NextResponse.redirect(url);
   }
 
-  if (user && pathname === "/login") {
+  if (user && SIGNED_OUT_ONLY.includes(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     url.search = "";

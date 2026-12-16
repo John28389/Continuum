@@ -3,9 +3,10 @@ import { runSql } from "./db";
 /**
  * The end-to-end user.
  *
- * Created directly in the database rather than through a sign-up call, because
- * sign-up is disabled — which is the point of the deployment being single-user.
- * The credentials are local-only fixtures and exist nowhere but this file.
+ * Created directly in the database rather than through the sign-up form, so
+ * every spec starts from a known, already-confirmed account whatever the
+ * project's registration and confirmation settings are. The credentials are
+ * local-only fixtures and exist nowhere but this file.
  */
 export const TEST_USER = {
   email: "e2e@continuum.test",

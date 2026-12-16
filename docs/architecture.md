@@ -2,7 +2,7 @@
 
 ## What this application is
 
-Continuum is a single-user web application for planning, executing, and
+Continuum is a personal web application for planning, executing, and
 protecting focus: a personal execution operating system. The user carries
 execution; the system carries structure.
 
@@ -53,7 +53,7 @@ injection through the user's own notes and curiosities has nothing to act with.
 | Styling       | Tailwind CSS v4                         | CSS-first tokens in `app/globals.css`   |
 | Components    | shadcn/ui                               | Copied into the repo, not a dependency  |
 | Database      | Supabase Postgres                       | Row level security on every table       |
-| Auth          | Supabase Auth                           | Public sign-up disabled, single owner   |
+| Auth          | Supabase Auth                           | Open sign-up; each account sees its own |
 | Client access | `@supabase/ssr`                         | Server client carrying the user session |
 | Validation    | Zod                                     | Shared by server actions and forms      |
 | Tests         | Vitest, SQL invariant suite, Playwright | See the testing section                 |

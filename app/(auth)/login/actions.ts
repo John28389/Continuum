@@ -8,6 +8,8 @@ import { safeRedirectPath, signInSchema } from "@/lib/validation/auth";
 
 export interface SignInState {
   readonly error?: string;
+  /** The address as typed, so the form can keep it after a refusal. */
+  readonly email?: string;
 }
 
 /**
@@ -17,11 +19,11 @@ export interface SignInState {
  * mail round-trip on every sign-in is exactly the kind of friction the product
  * exists to remove.
  *
- * There is deliberately no sign-up action. The deployment is single-user, and
- * registration is disabled in the Supabase project itself, so the absence here
- * is the second layer rather than the only one.
+ * Registration lives in its own page (`/signup`). Whether it is open is decided
+ * by the Supabase project's settings, not by this code.
  */
 export async function signIn(_previous: SignInState, formData: FormData): Promise<SignInState> {
+  const email = String(formData.get("email") ?? "");
   const parsed = signInSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
@@ -35,9 +37,10 @@ export async function signIn(_previous: SignInState, formData: FormData): Promis
     if (field === "email") {
       return {
         error: issue?.message === "required" ? ptBR.auth.emailRequired : ptBR.auth.emailInvalid,
+        email,
       };
     }
-    return { error: ptBR.auth.passwordRequired };
+    return { error: ptBR.auth.passwordRequired, email };
   }
 
   const supabase = await createClient();
@@ -47,10 +50,17 @@ export async function signIn(_previous: SignInState, formData: FormData): Promis
   });
 
   if (error) {
-    // One message for every failure. Distinguishing "no such account" from
+    // The one exception to the single message below. The auth service only
+    // says "not confirmed" after the password has matched, so it reveals
+    // nothing to someone who does not already hold the account.
+    if (error.code === "email_not_confirmed") {
+      return { error: ptBR.auth.emailNotConfirmed, email };
+    }
+
+    // One message for every other failure. Distinguishing "no such account" from
     // "wrong password" would let anyone enumerate which addresses are
     // registered.
-    return { error: ptBR.auth.invalidCredentials };
+    return { error: ptBR.auth.invalidCredentials, email };
   }
 
   redirect(safeRedirectPath(parsed.data.next));

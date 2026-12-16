@@ -5,8 +5,8 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  // Creates the fixture user before any spec runs. Sign-up is disabled by
-  // design, so the user cannot be created through the application.
+  // Creates the fixture user before any spec runs, directly in the database,
+  // so every spec starts from the same confirmed account.
   globalSetup: "./tests/e2e/global-setup.ts",
   testMatch: /.*\.spec\.ts$/,
   fullyParallel: true,
